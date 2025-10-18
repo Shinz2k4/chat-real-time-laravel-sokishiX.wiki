@@ -11,7 +11,7 @@
 8. [Quy trình Sprint Meeting](#quy-trình-sprint-meeting)
 9. [Hướng dẫn phát triển](#hướng-dẫn-phát-triển)
 10. [Troubleshooting](#troubleshooting)
-
+11. [Ảnh demo](#ảnh-demo)
 ---
 
 ## 🎯 Tổng quan dự án
@@ -724,7 +724,15 @@ docker compose up -d
 ```
 
 ---
+## Ảnh Demo
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/0cd46fde-334a-41c4-9cc4-ecfcd6f37087" />
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/38219400-026c-4281-9bb4-8a78bd036374" />
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/35acec5e-3af7-45b1-ad97-f931c8639b58" />
+<img width="1916" height="1078" alt="image" src="https://github.com/user-attachments/assets/64061fd5-9441-44ea-9c87-43424338bcf0" />
+<img width="1918" height="1073" alt="image" src="https://github.com/user-attachments/assets/9fa8beb9-0a28-4757-9290-030db3a75d33" />
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/477ba4e2-c085-45d8-b9e5-965c9648c726" />
 
+---
 ## 🔧 Troubleshooting
 
 ### Common Issues
