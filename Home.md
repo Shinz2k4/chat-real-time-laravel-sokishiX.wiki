@@ -1,840 +1,910 @@
-# SokishiX - Real-time Chat Application Wiki
+# SokishiX Chat Application - Development Wiki
 
-## 📋 Mục lục
-1. [Tổng quan dự án](#tổng-quan-dự-án)
-2. [Kiến trúc hệ thống](#kiến-trúc-hệ-thống)
-3. [Tính năng chính](#tính-năng-chính)
-4. [Công nghệ sử dụng](#công-nghệ-sử-dụng)
-5. [Hướng dẫn cài đặt](#hướng-dẫn-cài-đặt)
-6. [API Documentation](#api-documentation)
-7. [WebSocket Events](#websocket-events)
-8. [Quy trình Sprint Meeting](#quy-trình-sprint-meeting)
-9. [Hướng dẫn phát triển](#hướng-dẫn-phát-triển)
-10. [Troubleshooting](#troubleshooting)
-11. [Ảnh demo](#ảnh-demo)
----
+# 📚 Table of Contents
 
-## 🎯 Tổng quan dự án
+- [Sprint Meeting 1: Project Overview](#sprint-meeting-1-project-overview)
+- [Sprint Meeting 2: PHP Fundamentals](#sprint-meeting-2-php-fundamentals)
+  - [User Story 1: PHP Syntax](#user-story-1-php-syntax)
+  - [User Story 2: PHP-Programming-Control](#user-story-2-php-programming-control)
+  - [User Story 3: Methods in PHP](#user-story-3-methods-in-php)
+  - [User Story 4: PHP in Web Application Development](#user-story-4-php-in-web-application-development)
+- [Sprint Meeting 3: Laravel Framework & MVC](#sprint-meeting-3-laravel-framework--mvc)
+  - [User Story 5: Routes](#user-story-5-routes)
+  - [User Story 6: Controllers](#user-story-6-controllers)
+  - [User Story 7: Views (Blade Templates)](#user-story-7-views-blade-templates)
+- [Sprint Meeting 4: Database & ORM](#sprint-meeting-4-database--orm)
+- [Sprint Meeting 5: Security & Middleware](#sprint-meeting-5-security--middleware)
+- [Sprint Meeting 6: Real-time Features](#sprint-meeting-6-real-time-features)
+- [Sprint Meeting 7: RESTful API](#sprint-meeting-7-restful-api)
+- [Sprint Meeting 8: Advanced Features](#sprint-meeting-8-advanced-features)
+- [Sprint Meeting 9: Performance & Optimization](#sprint-meeting-9-performance--optimization)
+- [Ảnh demo ứng dụng](#ảnh-demo-ứng-dụng)
+- [Conclusion](#conclusion)
 
-**SokishiX** là một ứng dụng chat real-time hiện đại được xây dựng với Laravel và Vue.js. Ứng dụng cung cấp trải nghiệm trò chuyện mượt mà, an toàn và đơn giản trên mọi thiết bị.
+## Sprint Meeting 1: Project Overview
 
-### Mục tiêu dự án
-- Tạo nền tảng chat real-time hiệu suất cao
-- Cung cấp giao diện người dùng thân thiện và hiện đại
-- Đảm bảo bảo mật và quyền riêng tư
-- Hỗ trợ đa nền tảng (web, mobile-responsive)
+* Review project architecture and real-time chat functionality
+* OK
 
-### Đối tượng người dùng
-- Cá nhân muốn trò chuyện với bạn bè
-- Nhóm nhỏ cần giao tiếp nhanh chóng
-- Tổ chức cần giải pháp chat nội bộ
+## Sprint Meeting 2: PHP Fundamentals
 
----
+### User Story 1: PHP Syntax
 
-## 🏗️ Kiến trúc hệ thống
+As a beginner PHP learner I want to know that a PHP script always starts with `<?php` so that I can write valid PHP code that runs correctly.
 
-### Backend Architecture
-```
-Laravel 9.x
-├── API Controllers (RESTful)
-├── WebSocket Service (Pusher)
-├── MongoDB Database
-├── Event Broadcasting
-└── Authentication (Sanctum)
-```
+**Acceptance Criteria:**
+- PHP code must begin with `<?php` tag
+- PHP code must end with `?>` tag (optional for pure PHP files)
+- Code runs without syntax error in PHP interpreter
 
-### Frontend Architecture
-```
-Vue.js 3.x
-├── Component-based UI
-├── Real-time WebSocket
-├── State Management
-└── Responsive Design
-```
+**Example from SokishiX Chat App:**
 
-### Database Schema
-- **Users**: Thông tin người dùng và xác thực
-- **Messages**: Tin nhắn và metadata
-- **FriendRequests**: Yêu cầu kết bạn
-- **Sessions**: Quản lý phiên đăng nhập
+```php
+<?php
+// User authentication example from AuthController
+$user = auth()->user();
+echo "Welcome " . $user->name . "<br>";
 
-### Real-time Communication
-- **Pusher WebSocket**: Kết nối real-time
-- **Private Channels**: Bảo mật tin nhắn
-- **Presence Channels**: Trạng thái online/offline
-- **Event Broadcasting**: Laravel Events
-
----
-
-## ✨ Tính năng chính
-
-### 🔐 Xác thực và Bảo mật
-- Đăng ký/Đăng nhập với email
-- Xác thực 2 lớp (có thể mở rộng)
-- Quản lý phiên đăng nhập an toàn
-- Bảo vệ CSRF và XSS
-
-### 👥 Quản lý Bạn bè
-- Tìm kiếm người dùng
-- Gửi yêu cầu kết bạn
-- Chấp nhận/Từ chối yêu cầu
-- Quản lý danh sách bạn bè
-- Hủy kết bạn
-
-### 💬 Chat Real-time
-- Tin nhắn tức thời
-- Chỉnh sửa hồ sơ cá nhân
-- Upload ảnh đại diện (Cloudinary)
-- Trạng thái đang gõ
-- Đánh dấu đã đọc
-- Trạng thái online/offline
-
-### 🎨 Giao diện người dùng
-- Thiết kế responsive
-- Dark/Light theme (có thể mở rộng)
-- Emoji picker
-- Giao diện hiện đại với Bootstrap 5
-- Font chữ Inter
-
-### 📱 Tính năng nâng cao
-- Cache thông minh cho hiệu suất
-- Performance monitoring
-- File upload với Cloudinary
-- WebSocket connection management
-- Error handling và logging
-
----
-
-## 🛠️ Công nghệ sử dụng
-
-### Backend
-- **Laravel 9.x**: PHP Framework
-- **MongoDB**: NoSQL Database
-- **Pusher**: WebSocket Service
-- **Laravel Sanctum**: API Authentication
-- **Cloudinary**: Image Management
-- **Docker**: Containerization
-
-### Frontend
-- **Vue.js 3.x**: JavaScript Framework
-- **Bootstrap 5**: CSS Framework
-- **Tailwind CSS**: Utility-first CSS
-- **Vite**: Build Tool
-- **Axios**: HTTP Client
-- **Laravel Echo**: WebSocket Client
-
-### DevOps & Tools
-- **Docker Compose**: Multi-container orchestration
-- **Nginx**: Web Server
-- **PHP-FPM**: PHP Process Manager
-- **Node.js**: Frontend build environment
-- **Git**: Version Control
-
-### Dependencies
-```json
-// Backend (composer.json)
-{
-  "laravel/framework": "^9.19",
-  "mongodb/laravel-mongodb": "^3.9",
-  "pusher/pusher-php-server": "^7.0.0",
-  "laravel/sanctum": "^3.0",
-  "cloudinary-labs/cloudinary-laravel": "^2.1"
+$isOnline = $user->is_online ?? false;
+if ($isOnline) {    
+    echo "User is currently online<br>";
+} else {
+    echo "User is offline<br>";
 }
 
-// Frontend (package.json)
+$messageCount = Message::where('to', $user->_id)->count();
+echo "Total messages received: $messageCount<br>";
+?>
+```
+
+### User Story 2: PHP Programming Control
+
+As a PHP programmer I want to use programming control structures like if, else, switch, for, while, and foreach so that I can control the flow of my application based on conditions and loops.
+
+**Acceptance Criteria:**
+- Developer can implement conditional branching using if/else/switch
+- Developer can iterate through collections with for, while, foreach
+- Control structures execute correctly and produce expected output
+
+**Example from SokishiX Chat App:**
+
+```php
+<?php
+namespace App\Http\Controllers;
+
+use App\Models\Message;
+use App\Models\User;
+
+class ChatController extends Controller
 {
-  "vue": "^3.2.37",
-  "bootstrap": "^5.2.1",
-  "tailwindcss": "^3.1.8",
-  "pusher-js": "^7.4.0",
-  "laravel-echo": "^1.14.0"
+    public function getMessages()
+    {
+        $userId = auth()->user()->_id;
+        $output = '';
+
+        // If-else for user status
+        if ($userId) {
+            $output .= "User authenticated successfully.<br>";
+        } else {
+            $output .= "User not authenticated.<br>";
+        }
+
+        // For loop for message processing
+        $output .= "Recent messages: ";
+        $messages = Message::where('to', $userId)->limit(5)->get();
+        foreach ($messages as $message) {
+            $output .= $message->text . " ";
+        }
+
+        // Foreach for friend list
+        $friends = User::where('_id', '!=', $userId)->get();
+        $output .= "<br>Friends: ";
+        foreach ($friends as $friend) {
+            $output .= $friend->name . " ";
+        }
+
+        return $output;
+    }
 }
+?>
 ```
 
----
+### User Story 3: Methods in PHP
 
-## 🚀 Hướng dẫn cài đặt
+As a PHP developer I want to define and use functions/methods in my code so that I can reuse logic, keep my code modular, and improve maintainability.
 
-### Yêu cầu hệ thống
-- Docker Desktop (WSL2 recommended cho Windows)
-- PowerShell hoặc Terminal
-- MongoDB Atlas account (hoặc MongoDB local)
+**Acceptance Criteria:**
+- Functions can be defined using function keyword
+- Functions accept parameters and return values correctly
+- Functions can be reused multiple times within the program
 
-### Cài đặt với Docker (Không Khuyến nghị -- request chậm)
+**Example from SokishiX Chat App:**
 
-#### 1. Clone repository
-```bash
-git clone <repository-url>
-cd chat-real-time-laravel-sokishiX
-```
+```php
+<?php
+namespace App\Http\Controllers;
 
-#### 2. Cấu hình môi trường
-```bash
-# Copy file cấu hình
-Copy-Item .env.example .env
+use App\Models\Message;
+use App\Models\User;
 
-# Chỉnh sửa .env
-APP_URL=http://localhost
-DB_CONNECTION=mongodb
-MONGODB_DSN=mongodb+srv://<username>:<password>@<cluster>.<hash>.mongodb.net
-MONGODB_DATABASE=laravel_chat
-VITE_HOST=0.0.0.0
-```
-
-#### 3. Build và chạy containers
-```bash
-# Build containers
-docker compose build --no-cache app
-
-# Start services
-docker compose up -d
-
-# Install dependencies
-docker compose exec app git config --global --add safe.directory /var/www/html
-docker compose run --rm app composer install --no-interaction --prefer-dist --no-progress
-docker compose exec app php artisan key:generate
-docker compose exec app php artisan config:clear
-docker compose exec app php artisan cache:clear
-docker compose exec app php artisan config:cache
-```
-
-#### 4. Truy cập ứng dụng
-- **Web App**: http://localhost
-- **API**: http://localhost/api
-
-### Cài đặt Native (Không dùng Docker -- Nhanh hơn)
-
-#### Yêu cầu
-- PHP 8.2+ với extensions: mbstring, bcmath, intl, openssl, pdo, mongodb
-- Composer 2.x
-- Node.js 18.x và npm
-- MongoDB (local hoặc Atlas)
-
-#### Các bước
-```bash
-# 1. Cài đặt dependencies
-composer install --no-interaction --prefer-dist --no-progress
-npm install
-
-# 2. Cấu hình
-cp .env.example .env
-# Chỉnh sửa .env với thông tin MongoDB
-
-# 3. Generate key và migrate
-php artisan key:generate
-php artisan migrate
-
-# 4. Build frontend
-npm run dev
-
-# 5. Chạy server
-php artisan serve --host=0.0.0.0 --port=8000
-```
-
-### Cài đặt Production
-
-```bash
-# Optimize Laravel
-php artisan config:cache
-php artisan route:cache
-php artisan view:cache
-composer dump-autoload --optimize
-
-# Build frontend
-npm run build
-```
-
----
-
-## 📚 API Documentation
-
-### Authentication Endpoints
-```http
-POST /register
-POST /login
-POST /logout
-GET  /user
-```
-
-### Friends Management
-```http
-GET  /friends/search?q={query}           # Tìm kiếm người dùng
-POST /friends/send                       # Gửi yêu cầu kết bạn
-GET  /friends/incoming                   # Yêu cầu đến
-GET  /friends/outgoing                   # Yêu cầu đã gửi
-POST /friends/respond                    # Phản hồi yêu cầu
-GET  /friends                           # Danh sách bạn bè
-POST /friends/unfriend                   # Hủy kết bạn
-```
-
-### Chat & Messaging
-```http
-GET  /contacts                          # Danh sách liên hệ
-GET  /contacts/preload                  # Preload conversations
-POST /conversation/send                 # Gửi tin nhắn
-GET  /conversation/{id}                 # Lấy tin nhắn
-```
-
-### WebSocket
-```http
-GET  /websocket/info                    # Thông tin kết nối
-POST /websocket/test                    # Test connection
-POST /websocket/typing                  # Gửi typing indicator
-POST /websocket/read                    # Đánh dấu đã đọc
-POST /websocket/online                  # Cập nhật trạng thái
-GET  /websocket/preload-realtime        # Preload với real-time
-```
-
-### Profile Management
-```http
-GET  /profile                          # Xem profile
-GET  /profile/edit                     # Form chỉnh sửa
-PUT  /profile/update                   # Cập nhật profile
-```
-
----
-
-## 🔌 WebSocket Events
-
-### Client → Server Events
-```javascript
-// Gửi tin nhắn
+class ChatController extends Controller
 {
-  "event": "new_message",
-  "data": {
-    "to": "user_id",
-    "text": "Nội dung tin nhắn"
-  }
+    public function index()
+    {
+        $userId = auth()->user()->_id;
+        $output = '';
+
+        // Authentication check
+        if ($userId) {
+            $output .= "User authenticated successfully.<br>";
+        } else {
+            $output .= "User not authenticated.<br>";
+        }
+
+        // Message processing
+        $output .= "Recent messages: ";
+        $messages = Message::where('to', $userId)->limit(5)->get();
+        foreach ($messages as $message) {
+            $output .= $message->text . " ";
+        }
+        $output .= "<br>";
+
+        // Friend list processing
+        $friends = User::where('_id', '!=', $userId)->get();
+        $output .= "Friends: ";
+        foreach ($friends as $friend) {
+            $output .= $friend->name . " ";
+        }
+        $output .= "<br>";
+
+        // Using MessageService
+        $messageService = new MessageService();
+        $output .= "Unread count: " . $messageService->getUnreadCount($userId) . "<br>";
+        $output .= "Total messages: " . $messageService->getTotalMessages($userId);
+
+        return $output;
+    }
 }
 
-// Typing indicator
-{
-  "event": "typing",
-  "data": {
-    "to": "user_id",
-    "is_typing": true
-  }
-}
+class MessageService {
+    public function getUnreadCount($userId) {
+        return Message::where('to', $userId)->where('read', false)->count();
+    }
 
-// Đánh dấu đã đọc
-{
-  "event": "message_read",
-  "data": {
-    "message_id": "message_id"
-  }
+    public function getTotalMessages($userId) {
+        return Message::where('to', $userId)->count();
+    }
 }
+?>
 ```
 
-### Server → Client Events
-```javascript
-// Tin nhắn mới
-{
-  "event": "new_message",
-  "data": {
-    "message": {...},
-    "from_contact": {...}
-  }
-}
+### User Story 4: PHP in Web Application Development
 
-// Typing indicator
-{
-  "event": "typing",
-  "data": {
-    "from_user_id": "user_id",
-    "is_typing": true,
-    "timestamp": "2024-01-01T00:00:00Z"
-  }
-}
+As a web developer I want to integrate PHP with HTML, CSS, and databases so that I can build dynamic and interactive web applications that respond to user input.
 
-// Trạng thái online
+**Acceptance Criteria:**
+- PHP can be embedded inside HTML and executed on the server
+- PHP can connect to a database (MongoDB) and retrieve/store data
+- The web app displays dynamic content based on user input
+- Output is rendered correctly in the browser
+
+## Sprint Meeting 3: Laravel Framework & MVC
+
+### User Story 5: Routes
+
+**Nội dung:**
+Route (định tuyến) là cách ánh xạ (mapping) một URL tới một hàm xử lý (controller/action) trong ứng dụng web Laravel.
+
+**Example from SokishiX Chat App:**
+
+```php
+<?php
+// routes/web.php
+
+// Authentication routes
+Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
+Route::post('/login', [AuthController::class, 'login'])->name('login.action');
+Route::get('/register', [AuthController::class, 'showRegisterForm'])->name('register');
+Route::post('/register', [AuthController::class, 'register'])->name('register.action');
+
+// Protected chat routes
+Route::middleware('auth')->group(function () {
+    // Friends system
+    Route::get('/friends/search', [FriendsController::class, 'search']);
+    Route::post('/friends/send', [FriendsController::class, 'send']);
+    Route::get('/friends/incoming', [FriendsController::class, 'incoming']);
+    Route::get('/friends/outgoing', [FriendsController::class, 'outgoing']);
+    Route::post('/friends/respond', [FriendsController::class, 'respond']);
+    Route::get('/friends', [FriendsController::class, 'friends']);
+    Route::post('/friends/unfriend', [FriendsController::class, 'unfriend']);
+    
+    // Chat routes
+    Route::get('/contacts', [ContactsController::class, 'get']);
+    Route::get('/contacts/preload', [ContactsController::class, 'preloadConversations']);
+    Route::post('/conversation/send', [ContactsController::class, 'send']);
+    Route::get('/conversation/{id}', [ContactsController::class, 'getMessagesFor']);
+    
+    // WebSocket routes
+    Route::get('/websocket/info', [WebSocketController::class, 'getConnectionInfo']);
+    Route::post('/websocket/test', [WebSocketController::class, 'testConnection']);
+    Route::post('/websocket/typing', [WebSocketController::class, 'sendTyping']);
+    Route::post('/websocket/read', [WebSocketController::class, 'markMessageRead']);
+    Route::post('/websocket/online', [WebSocketController::class, 'setOnlineStatus']);
+});
+?>
+```
+
+### User Story 6: Controllers
+
+**Nội dung:**
+Controllers xử lý logic nghiệp vụ, nhận request từ routes và trả về response cho client.
+
+**Example from SokishiX Chat App:**
+
+```php
+<?php
+namespace App\Http\Controllers;
+
+use App\Models\Message;
+use App\Models\User;
+use App\Events\NewMessage;
+use Illuminate\Http\Request;
+
+class ContactsController extends Controller
 {
-  "event": "user_status",
-  "data": {
-    "user_id": "user_id",
-    "is_online": true,
-    "timestamp": "2024-01-01T00:00:00Z"
-  }
+    public function get()
+    {
+        $userId = auth()->user()->_id;
+        
+        // Get friends list for chat
+        $accepted = FriendRequest::where(function($q) use ($userId) {
+                $q->where('from_user_id', (string)$userId)->orWhere('to_user_id', (string)$userId);
+            })
+            ->where('status', 'accepted')
+            ->get();
+
+        $friendIds = [];
+        foreach ($accepted as $row) {
+            $friendIds[] = $row->from_user_id == (string)$userId ? $row->to_user_id : $row->from_user_id;
+        }
+
+        $contacts = User::whereIn('_id', $friendIds)
+            ->select(['_id', 'name', 'email', 'profile_image'])
+            ->get();
+
+        return response()->json($contacts);
+    }
+
+    public function send(Request $request)
+    {
+        $request->validate([
+            'contact_id' => 'required|string',
+            'text' => 'required|string|max:1000',
+        ]);
+
+        $message = Message::create([
+            'from' => (string) auth()->user()->_id,
+            'to' => (string) $request->contact_id,
+            'text' => (string) $request->text,
+            'read' => false
+        ]);
+
+        broadcast(new NewMessage($message));
+
+        return response()->json($message);
+    }
 }
+?>
+```
+
+### User Story 7: Views (Blade Templates)
+
+**Example from SokishiX Chat App:**
+
+```php
+<!-- resources/views/layouts/app.blade.php -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@yield('title') - SokishiX Chat</title>
+    <link href="https://unpkg.com/tailwindcss@^2/dist/tailwind.min.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/gh/alpinejs/alpine@v2.8.2/dist/alpine.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+</head>
+<body>
+    <div class="flex flex-row">
+        <div class="w-64 h-screen bg-blue-800 sticky top-0 text-white">
+            <div class="p-4 text-center text-xl font-bold">SokishiX</div>
+            <a href="{{ route('home') }}" class="block p-4 hover:bg-blue-600">
+                <i class="bi bi-house-door-fill"></i> Home
+            </a>
+            <a href="{{ route('friends') }}" class="block p-4 hover:bg-blue-600">
+                <i class="bi bi-people-fill"></i> Friends
+            </a>
+            <div class="my-4"></div>
+            <a href="{{ route('logout') }}" class="block p-4 hover:bg-blue-600">
+                <i class="bi bi-box-arrow-in-right"></i> Logout
+            </a>
+        </div>
+        <div class="flex-1 p-8">
+            @yield('contents')
+        </div>
+    </div>
+</body>
+</html>
+```
+
+## Sprint Meeting 4: Database & ORM
+
+### User Story 8: Model Database
+
+**Example from SokishiX Chat App:**
+
+```php
+<?php
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use App\Models\BaseMongoModel as Model;
+
+class Message extends Model
+{
+    protected $guarded = [];
+    protected $connection = 'mongodb';
+    protected $primaryKey = '_id';
+    protected $keyType = 'string';
+    public $incrementing = false;
+    use HasFactory;
+
+    protected $fillable = [
+        'from',
+        'to', 
+        'text',
+        'read',
+        'attachment_url',
+        'attachment_type',
+        'attachment_name',
+        'attachment_size'
+    ];
+
+    protected $dates = ['created_at', 'updated_at'];
+    public $timestamps = true;
+
+    public function fromContact()
+    {
+        return $this->belongsTo(User::class, 'from', '_id');
+    }
+
+    public function toContact()
+    {
+        return $this->belongsTo(User::class, 'to', '_id');
+    }
+}
+?>
+```
+
+### User Story 9: MongoDB Integration
+
+**Example from SokishiX Chat App:**
+
+```php
+<?php
+namespace App\Models;
+
+use Jenssegers\Mongodb\Auth\User as Authenticatable;
+use Illuminate\Notifications\Notifiable;
+use Laravel\Sanctum\HasApiTokens;
+
+class User extends Authenticatable
+{
+    use HasApiTokens, HasFactory, Notifiable;
+
+    protected $connection = 'mongodb';
+    protected $primaryKey = '_id';
+    protected $keyType = 'string';
+    public $incrementing = false;
+    public $timestamps = false;
+
+    protected $fillable = [
+        'name',
+        'username',
+        'email',
+        'phone',
+        'password',
+        'profile_image',
+    ];
+
+    protected $hidden = [
+        'password',
+        'remember_token',
+    ];
+
+    public function getAvatarUrl(array $transformations = []): string
+    {
+        if ($this->profile_image && CloudinaryService::isCloudinaryUrl($this->profile_image)) {
+            return CloudinaryService::transformFullUrl($this->profile_image, $transformations);
+        }
+        return CloudinaryService::getDefaultAvatarUrl();
+    }
+}
+?>
+```
+
+### User Story 10: CRUD Operations
+
+**Example from SokishiX Chat App:**
+
+```php
+<?php
+namespace App\Http\Controllers;
+
+use App\Models\Message;
+use Illuminate\Http\Request;
+
+class MessageController extends Controller
+{
+    // Create
+    public function store(Request $request)
+    {
+        $message = Message::create([
+            'from' => auth()->user()->_id,
+            'to' => $request->contact_id,
+            'text' => $request->text,
+            'read' => false
+        ]);
+        return response()->json($message);
+    }
+
+    // Read
+    public function index()
+    {
+        $messages = Message::where('to', auth()->user()->_id)
+            ->orderBy('created_at', 'desc')
+            ->get();
+        return response()->json($messages);
+    }
+
+    // Update
+    public function markAsRead($id)
+    {
+        $message = Message::find($id);
+        $message->update(['read' => true]);
+        return response()->json($message);
+    }
+
+    // Delete
+    public function destroy($id)
+    {
+        $message = Message::find($id);
+        $message->delete();
+        return response()->json(['message' => 'Message deleted']);
+    }
+}
+?>
+```
+
+## Sprint Meeting 5: Security & Middleware
+
+### User Story 11: Middleware
+
+**Example from SokishiX Chat App:**
+
+```php
+<?php
+namespace App\Http\Middleware;
+
+use Closure;
+use Illuminate\Http\Request;
+
+class CheckOnlineStatus
+{
+    public function handle(Request $request, Closure $next)
+    {
+        if (auth()->check()) {
+            // Update user's last seen timestamp
+            auth()->user()->update(['last_seen' => now()]);
+        }
+        
+        return $next($request);
+    }
+}
+?>
+```
+
+### User Story 12: Authentication
+
+**Example from SokishiX Chat App:**
+
+```php
+<?php
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use App\Models\User;
+
+class AuthController extends Controller
+{
+    public function login(Request $request)
+    {
+        $credentials = $request->validate([
+            'email' => 'required|email',
+            'password' => 'required'
+        ]);
+
+        if (Auth::attempt($credentials)) {
+            $request->session()->regenerate();
+            return redirect()->intended('/home');
+        }
+
+        return back()->withErrors([
+            'email' => 'The provided credentials do not match our records.',
+        ]);
+    }
+
+    public function register(Request $request)
+    {
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'username' => 'required|string|max:255|unique:users',
+            'email' => 'required|string|email|max:255|unique:users',
+            'password' => 'required|string|min:8|confirmed',
+        ]);
+
+        $user = User::create([
+            'name' => $validated['name'],
+            'username' => $validated['username'],
+            'email' => $validated['email'],
+            'password' => bcrypt($validated['password']),
+        ]);
+
+        Auth::login($user);
+        return redirect('/home');
+    }
+
+    public function logout(Request $request)
+    {
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+        return redirect()->route('login');
+    }
+}
+?>
+```
+
+## Sprint Meeting 6: Real-time Features
+
+### User Story 13: WebSocket Implementation
+
+**Example from SokishiX Chat App:**
+
+```php
+<?php
+namespace App\Services;
+
+class WebSocketService
+{
+    public function init()
+    {
+        // Initialize WebSocket connection
+        $this->connect();
+    }
+
+    public function sendMessage($message)
+    {
+        // Send message via WebSocket
+        $this->broadcast('new_message', $message);
+    }
+
+    public function sendTyping($userId, $contactId)
+    {
+        // Send typing indicator
+        $this->broadcast('typing', [
+            'user_id' => $userId,
+            'contact_id' => $contactId
+        ]);
+    }
+}
+?>
+```
+
+### User Story 14: Real-time Events
+
+**Example from SokishiX Chat App:**
+
+```php
+<?php
+namespace App\Events;
+
+use Illuminate\Broadcasting\Channel;
+use Illuminate\Broadcasting\InteractsWithSockets;
+use Illuminate\Broadcasting\PresenceChannel;
+use Illuminate\Broadcasting\PrivateChannel;
+use Illuminate\Contracts\Broadcasting\ShouldBroadcast;
+use Illuminate\Foundation\Events\Dispatchable;
+use Illuminate\Queue\SerializesModels;
+
+class NewMessage implements ShouldBroadcast
+{
+    use Dispatchable, InteractsWithSockets, SerializesModels;
+
+    public $message;
+
+    public function __construct($message)
+    {
+        $this->message = $message;
+    }
+
+    public function broadcastOn()
+    {
+        return new PrivateChannel('chat.' . $this->message->to);
+    }
+}
+?>
+```
+
+## Sprint Meeting 7: RESTful API
+
+### User Story 15: RESTful API (GET)
+
+**Example from SokishiX Chat App:**
+
+```php
+<?php
+namespace App\Http\Controllers;
+
+use App\Models\Message;
+use App\Models\User;
+
+class ApiController extends Controller
+{
+    public function getMessages()
+    {
+        $messages = Message::where('to', auth()->user()->_id)
+            ->orderBy('created_at', 'desc')
+            ->get();
+        
+        return response()->json($messages, 200);
+    }
+
+    public function getContacts()
+    {
+        $contacts = User::where('_id', '!=', auth()->user()->_id)
+            ->select(['_id', 'name', 'email', 'profile_image'])
+            ->get();
+        
+        return response()->json($contacts, 200);
+    }
+}
+?>
+```
+
+### User Story 16: RESTful API (POST)
+
+**Example from SokishiX Chat App:**
+
+```php
+<?php
+namespace App\Http\Controllers;
+
+use App\Models\Message;
+use Illuminate\Http\Request;
+
+class ApiController extends Controller
+{
+    public function sendMessage(Request $request)
+    {
+        $validated = $request->validate([
+            'contact_id' => 'required|string',
+            'text' => 'required|string|max:1000',
+        ]);
+
+        $message = Message::create([
+            'from' => auth()->user()->_id,
+            'to' => $validated['contact_id'],
+            'text' => $validated['text'],
+            'read' => false
+        ]);
+
+        return response()->json($message, 201);
+    }
+}
+?>
+```
+
+### User Story 17: RESTful API (PUT)
+
+**Example from SokishiX Chat App:**
+
+```php
+<?php
+namespace App\Http\Controllers;
+
+use App\Models\Message;
+use Illuminate\Http\Request;
+
+class ApiController extends Controller
+{
+    public function updateMessage(Request $request, $id)
+    {
+        $message = Message::find($id);
+        
+        if (!$message) {
+            return response()->json(['message' => 'Message not found'], 404);
+        }
+
+        $validated = $request->validate([
+            'text' => 'required|string|max:1000',
+        ]);
+
+        $message->update($validated);
+        
+        return response()->json($message, 200);
+    }
+}
+?>
+```
+
+### User Story 18: RESTful API (DELETE)
+
+**Example from SokishiX Chat App:**
+
+```php
+<?php
+namespace App\Http\Controllers;
+
+use App\Models\Message;
+
+class ApiController extends Controller
+{
+    public function deleteMessage($id)
+    {
+        $message = Message::find($id);
+        
+        if (!$message) {
+            return response()->json(['message' => 'Message not found'], 404);
+        }
+
+        $message->delete();
+        
+        return response()->json(['message' => 'Message deleted successfully'], 200);
+    }
+}
+?>
+```
+
+## Sprint Meeting 8: Advanced Features
+
+### User Story 19: File Upload & Cloudinary Integration
+
+**Example from SokishiX Chat App:**
+
+```php
+<?php
+namespace App\Services;
+
+class CloudinaryService
+{
+    public static function uploadMessageAttachment($file, $userId)
+    {
+        // Upload file to Cloudinary
+        $result = cloudinary()->upload($file->getRealPath(), [
+            'folder' => "chat_attachments/{$userId}",
+            'resource_type' => 'auto'
+        ]);
+
+        return [
+            'success' => true,
+            'url' => $result->getSecurePath(),
+            'public_id' => $result->getPublicId()
+        ];
+    }
+
+    public static function getDefaultAvatarUrl()
+    {
+        return 'https://res.cloudinary.com/your-cloud/image/upload/v1/default_avatar.png';
+    }
+}
+?>
+```
+
+### User Story 20: Caching System
+
+**Example from SokishiX Chat App:**
+
+```php
+<?php
+namespace App\Services;
+
+class CacheService
+{
+    public static function cacheMessages($userId, $contactId, $messages)
+    {
+        $key = "messages_{$userId}_{$contactId}";
+        cache()->put($key, $messages, 300); // 5 minutes
+    }
+
+    public static function getCachedMessages($userId, $contactId)
+    {
+        $key = "messages_{$userId}_{$contactId}";
+        return cache()->get($key);
+    }
+
+    public static function clearMessageCaches($userId, $contactId)
+    {
+        $key = "messages_{$userId}_{$contactId}";
+        cache()->forget($key);
+    }
+}
+?>
+```
+
+## Sprint Meeting 9: Performance & Optimization
+
+### User Story 21: Performance Monitoring
+
+**Example from SokishiX Chat App:**
+
+```php
+<?php
+namespace App\Console\Commands;
+
+use Illuminate\Console\Command;
+use App\Models\Message;
+use App\Models\User;
+
+class PerformanceStats extends Command
+{
+    protected $signature = 'chat:performance-stats';
+    protected $description = 'Display chat application performance statistics';
+
+    public function handle()
+    {
+        $totalUsers = User::count();
+        $totalMessages = Message::count();
+        $unreadMessages = Message::where('read', false)->count();
+        
+        $this->info("Total Users: {$totalUsers}");
+        $this->info("Total Messages: {$totalMessages}");
+        $this->info("Unread Messages: {$unreadMessages}");
+    }
+}
+?>
 ```
 
 ---
-
-## 🎯 Quy trình Sprint Meeting
-
-### Sprint Planning Meeting
-
-#### Mục đích
-Lập kế hoạch cho sprint tiếp theo, ước tính công việc và phân công nhiệm vụ.
-
-#### Thành phần tham gia
-- Product Owner
-- Scrum Master
-- Development Team
-- Stakeholders (nếu cần)
-
-#### Thời gian
-- **Tần suất**: 2 tuần/lần
-- **Thời lượng**: 2-4 giờ
-- **Thời điểm**: Đầu mỗi sprint
-
-#### Quy trình
-
-##### 1. Chuẩn bị (30 phút)
-- [ ] Review Product Backlog
-- [ ] Chuẩn bị User Stories
-- [ ] Kiểm tra Definition of Done
-- [ ] Cập nhật Sprint Goal
-
-##### 2. Sprint Goal Definition (15 phút)
-- [ ] Xác định mục tiêu sprint
-- [ ] Đảm bảo mục tiêu có thể đo lường được
-- [ ] Thống nhất với team
-
-##### 3. Story Selection (60-90 phút)
-- [ ] Review User Stories từ Product Backlog
-- [ ] Ước tính story points (Fibonacci: 1,2,3,5,8,13,21)
-- [ ] Chọn stories phù hợp với velocity
-- [ ] Đảm bảo stories đáp ứng Definition of Ready
-
-##### 4. Task Breakdown (30-45 phút)
-- [ ] Chia nhỏ stories thành tasks
-- [ ] Ước tính thời gian cho từng task
-- [ ] Xác định dependencies
-- [ ] Phân công ownership
-
-##### 5. Sprint Commitment (15 phút)
-- [ ] Team cam kết hoàn thành sprint goal
-- [ ] Xác nhận capacity và availability
-- [ ] Điều chỉnh scope nếu cần
-
-#### Deliverables
-- [ ] Sprint Goal
-- [ ] Sprint Backlog
-- [ ] Task assignments
-- [ ] Sprint timeline
-- [ ] Risk assessment
-
-### Daily Standup Meeting
-
-#### Mục đích
-Đồng bộ tiến độ, xác định blockers và cập nhật kế hoạch.
-
-#### Thời gian
-- **Tần suất**: Hàng ngày
-- **Thời lượng**: 15 phút
-- **Thời điểm**: Cùng giờ mỗi ngày (thường 9:00 AM)
-
-#### Format (3 câu hỏi)
-1. **Hôm qua tôi đã làm gì?**
-2. **Hôm nay tôi sẽ làm gì?**
-3. **Có gì cản trở không?**
-
-#### Quy tắc
-- [ ] Đứng trong meeting
-- [ ] Tập trung vào progress, không phải problems
-- [ ] Nếu có vấn đề, discuss sau meeting
-- [ ] Update task status trên board
-
-### Sprint Review Meeting
-
-#### Mục đích
-Demo sản phẩm, thu thập feedback và cập nhật Product Backlog.
-
-#### Thời gian
-- **Tần suất**: Cuối mỗi sprint
-- **Thời lượng**: 1-2 giờ
-- **Thành phần**: Team + Stakeholders
-
-#### Quy trình
-
-##### 1. Sprint Summary (15 phút)
-- [ ] Tóm tắt sprint goal
-- [ ] Báo cáo completed stories
-- [ ] Metrics và KPIs
-
-##### 2. Product Demo (45-60 phút)
-- [ ] Demo completed features
-- [ ] Live testing với stakeholders
-- [ ] Q&A session
-
-##### 3. Feedback Collection (15 phút)
-- [ ] Thu thập feedback
-- [ ] Ghi nhận improvement suggestions
-- [ ] Update requirements nếu cần
-
-##### 4. Retrospective Planning (15 phút)
-- [ ] Identify items cho retrospective
-- [ ] Schedule retrospective meeting
-
-### Sprint Retrospective Meeting
-
-#### Mục đích
-Cải thiện quy trình làm việc và team dynamics.
-
-#### Thời gian
-- **Tần suất**: Cuối mỗi sprint
-- **Thời lượng**: 1 giờ
-- **Thành phần**: Development Team only
-
-#### Format (Start-Stop-Continue)
-
-##### 1. Data Gathering (20 phút)
-- [ ] **Start**: Những gì nên bắt đầu làm
-- [ ] **Stop**: Những gì nên dừng lại
-- [ ] **Continue**: Những gì nên tiếp tục
-
-##### 2. Insights Generation (20 phút)
-- [ ] Phân tích patterns
-- [ ] Xác định root causes
-- [ ] Prioritize improvements
-
-##### 3. Action Items (20 phút)
-- [ ] Tạo action items cụ thể
-- [ ] Assign ownership
-- [ ] Set deadlines
-- [ ] Update team agreements
-
-#### Templates
-
-##### Sprint Planning Template
-```
-Sprint #X Planning Meeting
-Date: [Date]
-Duration: [Time]
-Attendees: [List]
-
-Sprint Goal:
-[Clear, measurable goal]
-
-Stories Selected:
-- [Story 1] - [Points] - [Owner]
-- [Story 2] - [Points] - [Owner]
-
-Tasks Breakdown:
-- [Task 1] - [Estimate] - [Owner]
-- [Task 2] - [Estimate] - [Owner]
-
-Risks & Dependencies:
-- [Risk 1] - [Mitigation]
-- [Dependency 1] - [Action]
-
-Sprint Commitment:
-Team commits to completing [X] story points
-```
-
-##### Daily Standup Template
-```
-Daily Standup - [Date]
-Attendees: [List]
-
-Yesterday's Progress:
-- [Name]: [What was done]
-
-Today's Plan:
-- [Name]: [What will be done]
-
-Blockers:
-- [Name]: [Blocking issue] - [Action needed]
-
-Action Items:
-- [Item 1] - [Owner] - [Due date]
-```
-
-##### Sprint Review Template
-```
-Sprint #X Review Meeting
-Date: [Date]
-Duration: [Time]
-Attendees: [List]
-
-Sprint Goal Achievement:
-[ ] Completed [ ] Partially [ ] Not achieved
-
-Completed Stories:
-- [Story 1] - [Demo notes]
-- [Story 2] - [Demo notes]
-
-Demo Results:
-- [Feature 1]: [Feedback]
-- [Feature 2]: [Feedback]
-
-Stakeholder Feedback:
-- [Feedback 1]
-- [Feedback 2]
-
-Next Sprint Priorities:
-- [Priority 1]
-- [Priority 2]
-```
-
-##### Retrospective Template
-```
-Sprint #X Retrospective
-Date: [Date]
-Duration: [Time]
-Attendees: [Development Team]
-
-What Went Well:
-- [Item 1]
-- [Item 2]
-
-What Could Be Improved:
-- [Item 1]
-- [Item 2]
-
-Action Items:
-- [Action 1] - [Owner] - [Due date]
-- [Action 2] - [Owner] - [Due date]
-
-Team Agreements:
-- [Agreement 1]
-- [Agreement 2]
-```
-
----
-
-## 👨‍💻 Hướng dẫn phát triển
-
-### Development Workflow
-
-#### 1. Branch Strategy
-```bash
-main                 # Production branch
-├── develop         # Development branch
-├── feature/xxx     # Feature branches
-├── bugfix/xxx      # Bug fix branches
-└── hotfix/xxx      # Hot fix branches
-```
-
-#### 2. Git Workflow
-```bash
-# Tạo feature branch
-git checkout -b feature/new-feature
-
-# Commit changes
-git add .
-git commit -m "feat: add new feature"
-
-# Push và tạo PR
-git push origin feature/new-feature
-# Tạo Pull Request trên GitHub/GitLab
-```
-
-#### 3. Code Standards
-- **PHP**: PSR-12 coding standard
-- **JavaScript**: ESLint + Prettier
-- **Vue.js**: Vue style guide
-- **CSS**: BEM methodology
-
-#### 4. Testing Strategy
-```bash
-# Backend tests
-php artisan test
-
-# Frontend tests
-npm run test
-
-# E2E tests
-npm run test:e2e
-```
-
-### Development Environment Setup
-
-#### 1. IDE Configuration
-- **VS Code**: Recommended extensions
-  - Laravel Extension Pack
-  - Vue Language Features (Volar)
-  - PHP Intelephense
-  - MongoDB for VS Code
-
-#### 2. Debugging
-```bash
-# Laravel debugging
-php artisan tinker
-
-# Vue.js debugging
-# Install Vue DevTools browser extension
-
-# WebSocket debugging
-# Use browser Network tab > WS
-```
-
-#### 3. Performance Monitoring
-- Laravel Telescope (development)
-- Laravel Debugbar
-- Browser DevTools
-- MongoDB Compass
-
-### Code Review Process
-
-#### 1. Pull Request Template
-```markdown
-## Description
-[Brief description of changes]
-
-## Type of Change
-- [ ] Bug fix
-- [ ] New feature
-- [ ] Breaking change
-- [ ] Documentation update
-
-## Testing
-- [ ] Unit tests pass
-- [ ] Integration tests pass
-- [ ] Manual testing completed
-
-## Checklist
-- [ ] Code follows style guidelines
-- [ ] Self-review completed
-- [ ] Documentation updated
-- [ ] No console.log statements
-```
-
-#### 2. Review Criteria
-- [ ] Code quality và readability
-- [ ] Performance implications
-- [ ] Security considerations
-- [ ] Test coverage
-- [ ] Documentation updates
-
-### Deployment Process
-
-#### 1. Staging Deployment
-```bash
-# Deploy to staging
-git checkout develop
-git pull origin develop
-docker compose -f docker-compose.staging.yml up -d
-```
-
-#### 2. Production Deployment
-```bash
-# Deploy to production
-git checkout main
-git pull origin main
-docker compose -f docker-compose.prod.yml up -d
-```
-
-#### 3. Rollback Process
-```bash
-# Rollback to previous version
-git checkout [previous-commit]
-docker compose down
-docker compose up -d
-```
-
----
-## Ảnh Demo
-<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/0cd46fde-334a-41c4-9cc4-ecfcd6f37087" />
-<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/38219400-026c-4281-9bb4-8a78bd036374" />
-<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/35acec5e-3af7-45b1-ad97-f931c8639b58" />
-<img width="1916" height="1078" alt="image" src="https://github.com/user-attachments/assets/64061fd5-9441-44ea-9c87-43424338bcf0" />
-<img width="1918" height="1073" alt="image" src="https://github.com/user-attachments/assets/9fa8beb9-0a28-4757-9290-030db3a75d33" />
-<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/477ba4e2-c085-45d8-b9e5-965c9648c726" />
-
----
-## 🔧 Troubleshooting
-
-### Common Issues
-
-#### 1. Docker Issues
-```bash
-# Container không start
-docker compose logs app
-docker compose restart app
-
-# Permission issues
-docker compose exec app chown -R www-data:www-data storage
-```
-
-#### 2. MongoDB Connection
-```bash
-# Test connection
-docker compose exec app php -r "try{ new MongoDB\\Driver\\Manager(getenv('MONGODB_DSN')); echo 'OK'; }catch(Throwable \$e){ echo \$e->getMessage(); }"
-
-# Check MongoDB extension
-docker compose exec app php -m | grep mongodb
-```
-
-#### 3. WebSocket Issues
-```bash
-# Test Pusher connection
-curl -X POST http://localhost/websocket/test
-
-# Check broadcasting config
-docker compose exec app php artisan config:show broadcasting
-```
-
-#### 4. Frontend Build Issues
-```bash
-# Clear cache
-npm run dev -- --force
-
-# Reinstall dependencies
-rm -rf node_modules package-lock.json
-npm install
-```
-
-### Performance Optimization
-
-#### 1. Laravel Optimization
-```bash
-# Cache optimization
-php artisan config:cache
-php artisan route:cache
-php artisan view:cache
-composer dump-autoload --optimize
-```
-
-#### 2. Database Optimization
-- Index MongoDB collections
-- Use MongoDB aggregation pipelines
-- Implement query caching
-
-#### 3. Frontend Optimization
-- Code splitting
-- Lazy loading components
-- Image optimization
-- Bundle analysis
-
-### Monitoring & Logging
-
-#### 1. Application Logs
-```bash
-# View Laravel logs
-docker compose logs -f app
-
-# View specific log files
-docker compose exec app tail -f storage/logs/laravel.log
-```
-
-#### 2. Performance Monitoring
-- Laravel Telescope
-- MongoDB Profiler
-- Browser Performance tab
-- WebSocket connection monitoring
-
-#### 3. Error Tracking
-- Laravel Log channels
-- Custom error handlers
-- WebSocket error handling
-- Frontend error boundaries
-
----
-
-## 📞 Support & Contact
-
-### Team Contacts
-- **Project Lead**: [Name] - [Email]
-- **Backend Lead**: [Name] - [Email]
-- **Frontend Lead**: [Name] - [Email]
-- **DevOps**: [Name] - [Email]
-
-### Resources
-- **Documentation**: [Wiki Link]
-- **API Docs**: [Swagger/Postman]
-- **Issue Tracker**: [GitHub Issues]
-- **Slack Channel**: #sokishix-dev
-
-### Contributing
-Xem [CONTRIBUTING.md](CONTRIBUTING.md) để biết cách đóng góp vào dự án.
+## Ảnh demo ứng dụng
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/abda884c-0131-41ee-9dd8-4b40a7ea4766" />
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/c0617962-ce11-49d4-80bd-05cf324ec859" />
+<img width="1911" height="1068" alt="image" src="https://github.com/user-attachments/assets/7612251b-5dd4-47a9-802d-ccafb2afa7ac" />
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/6461a4da-690b-4f4b-ac27-bbe96ddaff10" />
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/dbf5566f-20b2-46af-8d40-996da56e0dee" />
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/c433bed8-ade8-42b8-9b47-ce103119be80" />
+
+
+## Conclusion
+
+This wiki documents the development journey of the SokishiX Chat Application, a real-time Laravel-based chat system with MongoDB integration, WebSocket support, and modern web technologies. The application demonstrates various PHP and Laravel concepts through practical implementation of a complete chat system.
+
+**Key Features Implemented:**
+- Real-time messaging with WebSocket
+- User authentication and authorization
+- Friend request system
+- File upload with Cloudinary integration
+- MongoDB database integration
+- RESTful API endpoints
+- Caching system for performance
+- Modern Vue.js frontend
+- Docker containerization
+
+**Technologies Used:**
+- PHP 8.2 with Laravel 10
+- MongoDB with Jenssegers MongoDB package
+- Vue.js 3 with Alpine.js
+- Tailwind CSS for styling
+- Cloudinary for file storage
+- Docker for containerization
+- WebSocket for real-time communication
